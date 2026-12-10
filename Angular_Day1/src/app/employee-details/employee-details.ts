@@ -1,4 +1,5 @@
 import { Component, Signal, signal, WritableSignal } from '@angular/core';
+import { IEmployee } from '../Interfaces/IEmployee';
 
 @Component({
   imports: [],
@@ -8,21 +9,36 @@ import { Component, Signal, signal, WritableSignal } from '@angular/core';
 })
 export class EmployeeDetails {
 
+  employee:WritableSignal<IEmployee> = signal({} as IEmployee);
+  
   //Writeable Signal
-  employeeName:WritableSignal<string> = signal('John Doe');
+  //employeeName:WritableSignal<string> = signal('John Doe');
 
   //Readable Signal
-  employeeAge:Signal<number> = signal(30);
+  //employeeAge:Signal<number> = signal(30);
 
   changeName() {
     //with set method we can change the value of signal
     //this.employeeName.set('Jane Smith');
 
     //with you can also change the value of signal by calling it as a function and passing the new value
-    this.employeeName.update((name) => 'Jane Smith');  
+    this.employee.update((emp) => ({ ...emp, name: 'Jane Smith' }));
   }
 
   resetName() {
-    this.employeeName.set('John Doe');
+    this.employee.update((emp) => ({ ...emp, name: 'John Doe' }));
+  }
+
+  GetDetails() {
+    this.employee.set({
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      designation: 'Software Engineer',
+      salary: 50000
+    });
+  }
+
+  Reset() {
+    this.employee.set({} as IEmployee);
   }
 }
