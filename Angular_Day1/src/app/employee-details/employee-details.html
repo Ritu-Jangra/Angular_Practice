@@ -1,10 +1,32 @@
-<h2>Employee Details</h2>
+<!-- <h2>Employee Details</h2>
 <h3>Employee Name: {{ employee().name }}</h3>
 <h3>Employee Email: {{ employee().email }}</h3>
 <h3>Employee Designation: {{ employee().designation }}</h3>
 <h3>Employee Salary: {{ employee().salary }}</h3>
-<!-- <h3>Employee Age: {{ employeeAge() }}</h3> -->
-<!-- <button (click)="changeName()">Modify Name</button>
-<button (click)="resetName()">Reset Name</button> -->
+<h3>Employee Age: {{ employeeAge() }}</h3>
+<button (click)="changeName()">Modify Name</button>
+<button (click)="resetName()">Reset Name</button> 
 <button (click)="GetDetails()">Get Details</button>
-<button (click)="Reset()">Reset</button>
+<button (click)="Reset()">Reset</button> -->
+
+<h1>Employee Details</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Designation</th>
+            <th>Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (emp of empService.employees(); track $index) {
+            <tr>
+                <td>{{emp.name}}</td>
+                <td>{{emp.email}}</td>
+                <td>{{emp.designation}}</td>
+                <td>{{emp.salary}}</td>
+            </tr>
+        }
+    </tbody>
+</table>

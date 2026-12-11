@@ -1,5 +1,6 @@
-import { Component, Signal, signal, WritableSignal } from '@angular/core';
+import { Component, inject, Signal, signal, WritableSignal } from '@angular/core';
 import { IEmployee } from '../Interfaces/IEmployee';
+import { EmployeeService } from '../Services/employee-service';
 
 @Component({
   imports: [],
@@ -9,7 +10,7 @@ import { IEmployee } from '../Interfaces/IEmployee';
 })
 export class EmployeeDetails {
 
-  employee:WritableSignal<IEmployee> = signal({} as IEmployee);
+  // employee:WritableSignal<IEmployee> = signal({} as IEmployee);
   
   //Writeable Signal
   //employeeName:WritableSignal<string> = signal('John Doe');
@@ -17,28 +18,31 @@ export class EmployeeDetails {
   //Readable Signal
   //employeeAge:Signal<number> = signal(30);
 
-  changeName() {
-    //with set method we can change the value of signal
-    //this.employeeName.set('Jane Smith');
+  // changeName() {
+  //   //with set method we can change the value of signal
+  //   //this.employeeName.set('Jane Smith');
 
-    //with you can also change the value of signal by calling it as a function and passing the new value
-    this.employee.update((emp) => ({ ...emp, name: 'Jane Smith' }));
-  }
+  //   //with you can also change the value of signal by calling it as a function and passing the new value
+  //   this.employee.update((emp) => ({ ...emp, name: 'Jane Smith' }));
+  // }
 
-  resetName() {
-    this.employee.update((emp) => ({ ...emp, name: 'John Doe' }));
-  }
+  // resetName() {
+  //   this.employee.update((emp) => ({ ...emp, name: 'John Doe' }));
+  // }
 
-  GetDetails() {
-    this.employee.set({
-      name: 'John Doe',
-      email: 'john.doe@example.com',
-      designation: 'Software Engineer',
-      salary: 50000
-    });
-  }
+  // GetDetails() {
+  //   this.employee.set({
+  //     name: 'John Doe',
+  //     email: 'john.doe@example.com',
+  //     designation: 'Software Engineer',
+  //     salary: 50000
+  //   });
+  // }
 
-  Reset() {
-    this.employee.set({} as IEmployee);
-  }
+  // Reset() {
+  //   this.employee.set({} as IEmployee);
+  // }
+
+  empService=inject(EmployeeService);
+  
 }

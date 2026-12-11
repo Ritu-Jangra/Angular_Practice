@@ -1,4 +1,4 @@
-<h2>Client Details</h2>
+<!-- <h2>Client Details</h2>
 <h3>Client Name: {{ client().ClientName }}</h3>
 <h3>Client Email: {{ client().Email }}</h3>
 <h3>Company Name: {{ client().CompanyName }}</h3>
@@ -6,4 +6,28 @@
 <h3>Budget: {{ client().Budget }}</h3>
 <button (click)="setClientDetails()">Load Client Details</button>
 <button (click)="updateClientContact()">Update Client Contact</button>
-<button (click)="Reset()">Reset</button>
+<button (click)="Reset()">Reset</button> -->
+
+<h1>Client Details</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Client Name</th>
+            <th>Email</th>
+            <th>Company Name</th>
+            <th>Project Name</th>
+            <th>Budget</th>
+        </tr>
+    </thead>
+    <tbody> 
+        @for (client of clientService.clients(); track $index) {
+            <tr>
+                <td>{{client.ClientName}}</td>
+                <td>{{client.Email}}</td>
+                <td>{{client.CompanyName}}</td>
+                <td>{{client.ProjectName}}</td>
+                <td>{{client.Budget}}</td>
+            </tr>
+        }
+    </tbody>
+</table>
