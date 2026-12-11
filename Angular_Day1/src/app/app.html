@@ -1,2 +1,17 @@
 <h1>Angular Signals</h1>
-<employee-details></employee-details>
+
+<button (click)="loadComponent('employee')">
+  Load Employee Details
+</button>
+
+<button (click)="loadComponent('client')">
+  Load Client Management
+</button>
+
+@if (selectedComponent() === 'employee') {
+  <employee-details></employee-details>
+}
+
+@if (selectedComponent() === 'client') {
+  <client-management></client-management>
+}

@@ -1,0 +1,9 @@
+<h2>Client Details</h2>
+<h3>Client Name: {{ client().ClientName }}</h3>
+<h3>Client Email: {{ client().Email }}</h3>
+<h3>Company Name: {{ client().CompanyName }}</h3>
+<h3>Project Name: {{ client().ProjectName }}</h3>
+<h3>Budget: {{ client().Budget }}</h3>
+<button (click)="setClientDetails()">Load Client Details</button>
+<button (click)="updateClientContact()">Update Client Contact</button>
+<button (click)="Reset()">Reset</button>
