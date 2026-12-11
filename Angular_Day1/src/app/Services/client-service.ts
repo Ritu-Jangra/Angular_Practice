@@ -23,4 +23,8 @@ export class ClientService {
     ]);
 
     public clients = this._clients.asReadonly();
+
+    insertClient = (client: IClient) => {
+        this._clients.update((old_clients) => [...old_clients, client]);
+    }
 }

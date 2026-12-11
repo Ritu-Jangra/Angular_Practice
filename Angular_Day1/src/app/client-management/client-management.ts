@@ -36,4 +36,16 @@ export class ClientManagement {
   // }
 
   clientService = inject(ClientService);
+
+  addClient = () => {
+    let client: IClient = {
+      ClientID: 103,
+      ClientName: 'PQR Enterprises',
+      Email: 'info@pqr.com',
+      CompanyName: 'PQR Enterprises Pvt. Ltd.',
+      ProjectName: 'Inventory Management System',
+      Budget: 600000
+    }
+    this.clientService.insertClient(client);
+  }
 }

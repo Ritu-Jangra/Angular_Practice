@@ -44,5 +44,15 @@ export class EmployeeDetails {
   // }
 
   empService=inject(EmployeeService);
-  
+
+  addEmp=()=>{
+    let emp={
+      name:"Omkar Mindhe",
+      email:"omkarmi@cybage.com",
+      designation:"Manager",
+      salary:250000
+    }
+ 
+    this.empService.insertEmployee(emp);
+  }
 }

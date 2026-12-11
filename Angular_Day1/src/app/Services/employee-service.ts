@@ -21,5 +21,9 @@ export class EmployeeService {
     ])
 
     //Read only signal
-    public employees = this._employees.asReadonly()
+    public employees = this._employees.asReadonly();
+
+    insertEmployee=(emp:IEmployee)=>{
+        this._employees.update((old_employees)=>[...old_employees,emp])
+    }
 }
