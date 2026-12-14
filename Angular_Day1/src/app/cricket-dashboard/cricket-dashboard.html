@@ -1,0 +1,174 @@
+
+<div class="container">
+
+  <h1>Cricket Player Management System</h1>
+
+  <!-- ADD PLAYER FORM -->
+
+  <div class="form-container">
+
+    <h2>Add New Player</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Player Name"
+        [(ngModel)]="newPlayer.playerName"
+      />
+
+      <input
+        type="text"
+        placeholder="Country"
+        [(ngModel)]="newPlayer.country"
+      />
+
+      <select [(ngModel)]="newPlayer.role">
+        <option value="Batsman">Batsman</option>
+        <option value="Bowler">Bowler</option>
+        <option value="All-rounder">All-rounder</option>
+        <option value="Wicketkeeper">Wicketkeeper</option>
+      </select>
+
+      <input
+        type="number"
+        placeholder="Matches Played"
+        [(ngModel)]="newPlayer.matchesPlayed"
+      />
+
+      <input
+        type="number"
+        placeholder="Total Runs"
+        [(ngModel)]="newPlayer.totalRuns"
+      />
+
+      <input
+        type="number"
+        placeholder="Total Wickets"
+        [(ngModel)]="newPlayer.totalWickets"
+      />
+
+      <input
+        type="number"
+        placeholder="Balls Faced"
+        [(ngModel)]="newPlayer.ballsFaced"
+      />
+
+    </div>
+
+    <button class="add-btn" (click)="addPlayer()">
+      Add Player
+    </button>
+
+  </div>
+
+  <!-- PLAYER TABLE -->
+
+  <h2>Cricket Players</h2>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Player Name</th>
+        <th>Country</th>
+        <th>Role</th>
+        <th>Matches</th>
+        <th>Runs</th>
+        <th>Wickets</th>
+        <th>Balls Faced</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (player of playerService.players(); track player.id) {
+
+        <tr
+          (click)="selectPlayer(player)"
+          [class.selected]="playerService.selectedPlayer()?.id === player.id"
+        >
+
+          <td>{{ player.id }}</td>
+          <td>{{ player.playerName }}</td>
+          <td>{{ player.country }}</td>
+          <td>{{ player.role }}</td>
+          <td>{{ player.matchesPlayed }}</td>
+          <td>{{ player.totalRuns }}</td>
+          <td>{{ player.totalWickets }}</td>
+          <td>{{ player.ballsFaced }}</td>
+
+          <td>
+            <button
+              class="delete-btn"
+              (click)="deletePlayer($event, player.id)"
+            >
+              Delete
+            </button>
+          </td>
+
+        </tr>
+
+      } @empty {
+        <tr>
+          <td colspan="9">No players available</td>
+        </tr>
+      }
+
+    </tbody>
+
+  </table>
+
+  <!-- SELECTED PLAYER DETAILS -->
+
+  <h2>Selected Player Details</h2>
+
+  @if (playerService.selectedPlayer(); as player) {
+
+    <div class="details-card">
+
+      <h3>{{ player.playerName }}</h3>
+
+      <div class="details-grid">
+
+        <p><strong>Country:</strong> {{ player.country }}</p>
+
+        <p><strong>Role:</strong> {{ player.role }}</p>
+
+        <p><strong>Matches Played:</strong>
+          {{ player.matchesPlayed }}
+        </p>
+
+        <p><strong>Total Runs:</strong>
+          {{ playerService.totalRuns() }}
+        </p>
+
+        <p><strong>Total Wickets:</strong>
+          {{ player.totalWickets }}
+        </p>
+
+        <p><strong>Balls Faced:</strong>
+          {{ player.ballsFaced }}
+        </p>
+
+        <p><strong>Performance:</strong>
+          {{ playerService.performanceCategory() }}
+        </p>
+
+        <p><strong>Strike Rate:</strong>
+          {{ playerService.strikeRate() | number:'1.2-2' }}
+        </p>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <p>No player selected.</p>
+
+  }
+
+</div>

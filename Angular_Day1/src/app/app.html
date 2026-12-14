@@ -12,6 +12,10 @@
   Load Movie Dashboard
 </button>
 
+<button (click)="loadComponent('cricket')">
+  Load Cricket Dashboard
+</button>
+
 @if (selectedComponent() === 'employee') {
   <employee-details></employee-details>
 }
@@ -22,4 +26,8 @@
 
 @if (selectedComponent() === 'movie') {
   <movie-dashboard></movie-dashboard>
+}
+
+@if (selectedComponent() === 'cricket') {
+  <cricket-dashboard></cricket-dashboard>
 }
