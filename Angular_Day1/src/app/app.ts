@@ -2,9 +2,10 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { EmployeeDetails } from './employee-details/employee-details';
 import { ClientManagement } from './client-management/client-management';
+import { MovieDashboard } from './movie-dashboard/movie-dashboard';
 
 @Component({
-  imports: [RouterOutlet, EmployeeDetails, ClientManagement],
+  imports: [RouterOutlet, EmployeeDetails, ClientManagement, MovieDashboard],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

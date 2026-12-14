@@ -8,10 +8,18 @@
   Load Client Management
 </button>
 
+<button (click)="loadComponent('movie')">
+  Load Movie Dashboard
+</button>
+
 @if (selectedComponent() === 'employee') {
   <employee-details></employee-details>
 }
 
 @if (selectedComponent() === 'client') {
   <client-management></client-management>
+}
+
+@if (selectedComponent() === 'movie') {
+  <movie-dashboard></movie-dashboard>
 }
