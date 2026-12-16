@@ -1,0 +1,21 @@
+
+<h1>Movie Collection Management System</h1>
+
+<hr>
+
+<button (click)="loadComponent('add-movie')">
+  Load Add Movie
+</button>
+
+@if (selectedComponent() === 'add-movie') {
+  <add-movie></add-movie>
+}
+<hr>
+
+<button (click)="loadComponent('movie-list')">
+  Load Movie List
+</button>
+
+@if (selectedComponent() === 'movie-list') {
+  <movie-list></movie-list>
+}

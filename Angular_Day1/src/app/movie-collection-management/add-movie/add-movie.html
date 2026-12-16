@@ -1,0 +1,100 @@
+
+<h2>Movie Registration Form</h2>
+
+<form [formGroup]="movieForm" (ngSubmit)="submitMovie()">
+
+  <div>
+    <label>Movie Name:</label>
+    <input type="text" formControlName="movieName">
+
+    @if (movieForm.controls.movieName.touched &&
+         movieForm.controls.movieName.hasError('required')) {
+      <p>Movie name is required.</p>
+    }
+
+    @if (movieForm.controls.movieName.touched &&
+         movieForm.controls.movieName.hasError('minlength')) {
+      <p>Movie name must contain at least 3 characters.</p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label>Director:</label>
+    <input type="text" formControlName="director">
+
+    @if (movieForm.controls.director.touched &&
+         movieForm.controls.director.invalid) {
+      <p>Director is required.</p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label>Genre:</label>
+    <select formControlName="genre">
+      <option value="">Select Genre</option>
+      <option value="Action">Action</option>
+      <option value="Comedy">Comedy</option>
+      <option value="Drama">Drama</option>
+      <option value="Romance">Romance</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Horror">Horror</option>
+      <option value="Thriller">Thriller</option>
+    </select>
+
+    @if (movieForm.controls.genre.touched &&
+         movieForm.controls.genre.invalid) {
+      <p>Genre is required.</p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label>Release Year:</label>
+    <input type="number" formControlName="releaseYear">
+
+    @if (movieForm.controls.releaseYear.touched &&
+         movieForm.controls.releaseYear.invalid) {
+      <p>Enter a valid release year.</p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label>Rating:</label>
+    <input type="number" formControlName="rating"
+           min="1" max="10" step="0.1">
+
+    @if (movieForm.controls.rating.touched &&
+         movieForm.controls.rating.invalid) {
+      <p>Rating must be between 1 and 10.</p>
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label>Availability:</label>
+
+    <select formControlName="available">
+      <option [ngValue]="null">Select Availability</option>
+      <option [ngValue]="true">Available</option>
+      <option [ngValue]="false">Not Available</option>
+    </select>
+
+    @if (movieForm.controls.available.touched &&
+         movieForm.controls.available.invalid) {
+      <p>Please select availability.</p>
+    }
+  </div>
+
+  <br>
+
+  <button type="submit">Add Movie</button>
+
+</form>

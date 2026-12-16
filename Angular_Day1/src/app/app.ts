@@ -4,10 +4,12 @@ import { EmployeeDetails } from './employee-details/employee-details';
 import { ClientManagement } from './client-management/client-management';
 import { MovieDashboard } from './movie-dashboard/movie-dashboard';
 import { CricketDashboard } from './cricket-dashboard/cricket-dashboard';
+import { MovieCollectionManagement } from './movie-collection-management/movie-collection-management';
 
 @Component({
   imports: [RouterOutlet, EmployeeDetails,
-     ClientManagement, MovieDashboard, CricketDashboard],
+     ClientManagement, MovieDashboard, CricketDashboard
+    , MovieCollectionManagement],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

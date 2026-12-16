@@ -16,6 +16,10 @@
   Load Cricket Dashboard
 </button>
 
+<button (click)="loadComponent('movie-collection')">
+  Load Movie Collection Management
+</button>
+
 @if (selectedComponent() === 'employee') {
   <employee-details></employee-details>
 }
@@ -30,4 +34,8 @@
 
 @if (selectedComponent() === 'cricket') {
   <cricket-dashboard></cricket-dashboard>
+}
+
+@if (selectedComponent() === 'movie-collection') {
+  <movie-collection-management></movie-collection-management>
 }

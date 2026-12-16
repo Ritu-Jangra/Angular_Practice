@@ -1,0 +1,89 @@
+
+<h2>Movie Collection</h2>
+
+<h3>Movie Statistics</h3>
+
+<p>Total Movies: {{ totalMovies() }}</p>
+
+<p>Available Movies: {{ availableMovies() }}</p>
+
+<p>Average Rating: {{ averageRating() }}</p>
+
+<hr>
+
+<h3>Filter Movies By Genre</h3>
+
+<select
+  [value]="selectedGenre()"
+  (change)="filterByGenre($any($event.target).value)">
+
+  <option value="All">All Genres</option>
+  <option value="Action">Action</option>
+  <option value="Comedy">Comedy</option>
+  <option value="Drama">Drama</option>
+  <option value="Romance">Romance</option>
+  <option value="Sci-Fi">Sci-Fi</option>
+  <option value="Horror">Horror</option>
+  <option value="Thriller">Thriller</option>
+
+</select>
+
+<br><br>
+
+<h3>Available Movie Details</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Movie ID</th>
+      <th>Movie Name</th>
+      <th>Director</th>
+      <th>Genre</th>
+      <th>Release Year</th>
+      <th>Rating</th>
+      <th>Availability</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    @for (movie of filteredMovies(); track movie.movieId) {
+
+      <tr>
+
+        <td>{{ movie.movieId }}</td>
+
+        <td>{{ movie.movieName }}</td>
+
+        <td>{{ movie.director }}</td>
+
+        <td>{{ movie.genre }}</td>
+
+        <td>{{ movie.releaseYear }}</td>
+
+        <td>{{ movie.rating }}</td>
+
+        <td>
+          {{ movie.available ? 'Available' : 'Not Available' }}
+        </td>
+
+        <td>
+          <button (click)="deleteMovie(movie.movieId)">
+            Delete
+          </button>
+        </td>
+
+      </tr>
+
+    } @empty {
+
+      <tr>
+        <td colspan="8">No movies found.</td>
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>
