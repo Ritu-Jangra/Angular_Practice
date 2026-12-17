@@ -20,6 +20,10 @@
   Load Movie Collection Management
 </button>
 
+<button (click)="loadComponent('another-movie')">
+  Load Another Movie
+</button>
+
 @if (selectedComponent() === 'employee') {
   <employee-details></employee-details>
 }
@@ -38,4 +42,8 @@
 
 @if (selectedComponent() === 'movie-collection') {
   <movie-collection-management></movie-collection-management>
+}
+
+@if (selectedComponent() === 'another-movie') {
+  <another-movie-dashboard></another-movie-dashboard>
 }

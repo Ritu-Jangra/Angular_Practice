@@ -1,0 +1,115 @@
+
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3>Add New Movie</h3>
+    </div>
+
+    <div class="card-body">
+
+      <form (submit)="onSubmit($event)">
+
+        <div class="mb-3">
+          <label>Movie Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [formField]="movieForm.movieName"
+            placeholder="Enter movie name"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Director Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [formField]="movieForm.directorName"
+            placeholder="Enter director name"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Genre</label>
+          <select class="form-select" [formField]="movieForm.genre">
+            <option value="">Select Genre</option>
+            <option value="Action">Action</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>Language</label>
+          <select class="form-select" [formField]="movieForm.language">
+            <option value="">Select Language</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Gujarati">Gujarati</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>Release Year</label>
+          <input
+            type="number"
+            class="form-control"
+            [formField]="movieForm.releaseYear"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Rating</label>
+          <input
+            type="number"
+            class="form-control"
+            [formField]="movieForm.rating"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Ticket Price</label>
+          <input
+            type="number"
+            class="form-control"
+            [formField]="movieForm.ticketPrice"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Duration</label>
+          <input
+            type="number"
+            class="form-control"
+            [formField]="movieForm.duration"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label>Available Seats</label>
+          <input
+            type="number"
+            class="form-control"
+            [formField]="movieForm.availableSeats"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="movieForm().invalid()"
+        >
+          Add Movie
+        </button>
+
+        <button
+          type="reset"
+          class="btn btn-secondary ms-2"
+        >
+          Reset
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
