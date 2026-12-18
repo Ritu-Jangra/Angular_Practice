@@ -1,28 +1,27 @@
 <h1>Angular Signals</h1>
 
-<button (click)="loadComponent('employee')">
-  Load Employee Details
-</button>
+<ul style="
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  width: 750px;
+">
 
-<button (click)="loadComponent('client')">
-  Load Client Management
-</button>
+  <li><button (click)="loadComponent('employee')">Load Employee Details</button></li>
 
-<button (click)="loadComponent('movie')">
-  Load Movie Dashboard
-</button>
+  <li><button (click)="loadComponent('client')">Load Client Management</button></li>
 
-<button (click)="loadComponent('cricket')">
-  Load Cricket Dashboard
-</button>
+  <li><button (click)="loadComponent('movie')">Load Movie Dashboard</button></li>
 
-<button (click)="loadComponent('movie-collection')">
-  Load Movie Collection Management
-</button>
+  <li><button (click)="loadComponent('cricket')">Load Cricket Dashboard</button></li>
 
-<button (click)="loadComponent('another-movie')">
-  Load Another Movie
-</button>
+  <li><button (click)="loadComponent('movie-collection')">Load Movie Collection Management</button></li>
+
+  <li><button (click)="loadComponent('another-movie')">Load Another Movie</button></li>
+
+  <li><button (click)="loadComponent('cricket-player')">Load Cricket Player Management</button></li>
+
+</ul>
 
 @if (selectedComponent() === 'employee') {
   <employee-details></employee-details>
@@ -46,4 +45,8 @@
 
 @if (selectedComponent() === 'another-movie') {
   <another-movie-dashboard></another-movie-dashboard>
+}
+
+@if (selectedComponent() === 'cricket-player') {
+  <cricket-player-management></cricket-player-management>
 }

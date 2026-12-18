@@ -1,0 +1,148 @@
+<h1>Cricket Player Management System</h1>
+
+<div style="display: flex; gap: 50px; align-items: flex-start;">
+
+  <!-- LEFT SIDE: Registration Form -->
+  <div style="width: 300px;">
+
+    <h2>Player Registration</h2>
+
+    <form (submit)="addPlayer(); $event.preventDefault()">
+
+      <p>
+        Player Name:
+        <input type="text" [formField]="playerForm.playerName">
+      </p>
+
+      <p>
+        Country:
+        <input type="text" [formField]="playerForm.country">
+      </p>
+
+      <p>
+        Role:
+        <select [formField]="playerForm.role">
+          <option value="">Select Role</option>
+          <option value="Batter">Batter</option>
+          <option value="Bowler">Bowler</option>
+          <option value="All-rounder">All-rounder</option>
+          <option value="Wicketkeeper">Wicketkeeper</option>
+        </select>
+      </p>
+
+      <p>
+        Batting Style:
+        <select [formField]="playerForm.battingStyle">
+          <option value="">Select Style</option>
+          <option value="Right-hand">Right-hand</option>
+          <option value="Left-hand">Left-hand</option>
+        </select>
+      </p>
+
+      <p>
+        Total Runs:
+        <input type="number" [formField]="playerForm.totalRuns">
+      </p>
+
+      <p>
+        Total Wickets:
+        <input type="number" [formField]="playerForm.totalWickets">
+      </p>
+
+      <p>
+        Jersey Number:
+        <input type="number" [formField]="playerForm.jerseyNumber">
+      </p>
+
+      <button type="submit">Register Player</button>
+
+    </form>
+
+  </div>
+
+
+  <!-- RIGHT SIDE: Player Display -->
+  <div style="flex: 1; min-width: 0;">
+
+    <h2>Registered Players</h2>
+
+    <p>Total Players: {{ totalPlayers() }}</p>
+
+    <p>Total Runs: {{ totalRuns() }}</p>
+
+    <p>
+      Search:
+      <input type="text"
+        [value]="searchText()"
+        (input)="searchText.set($any($event.target).value)">
+    </p>
+
+    <p>
+      Country:
+      <select
+        [value]="selectedCountry()"
+        (change)="selectedCountry.set($any($event.target).value)">
+
+        <option value="">All Countries</option>
+
+        @for (country of countries(); track country) {
+          <option [value]="country">{{ country }}</option>
+        }
+
+      </select>
+    </p>
+
+    @if (filteredPlayers().length > 0) {
+
+      <table border="1" cellpadding="8" cellspacing="0">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Role</th>
+            <th>Batting Style</th>
+            <th>Runs</th>
+            <th>Wickets</th>
+            <th>Jersey</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (player of filteredPlayers(); track player.playerId) {
+
+            <tr>
+              <td>{{ player.playerId }}</td>
+              <td>{{ player.playerName }}</td>
+              <td>{{ player.country }}</td>
+              <td>{{ player.role }}</td>
+              <td>{{ player.battingStyle }}</td>
+              <td>{{ player.totalRuns }}</td>
+              <td>{{ player.totalWickets }}</td>
+              <td>{{ player.jerseyNumber }}</td>
+
+              <td>
+                <button (click)="deletePlayer(player.playerId)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    } @else {
+
+      <p>No players registered.</p>
+
+    }
+
+  </div>
+
+</div>
