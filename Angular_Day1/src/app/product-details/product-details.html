@@ -1,0 +1,43 @@
+<h1>!!!!!Product Details!!!!!</h1>
+@if(isLoading())
+{
+<h3>Lodding Products.....</h3>
+}
+@else {
+@if(errorMsg())
+{
+<h3>{{errorMsg()}}</h3>
+}
+@if(products().length===0)
+{
+<h3>Products Not available.</h3>
+}
+@else {
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+    <tbody>
+ 
+        @for (prod of products(); track $index) {
+        <tr>
+            <td>{{prod.productId}}</td>
+            <td>{{prod.productName}}</td>
+            <td>{{prod.brandName}}</td>
+            <td>{{prod.price}}</td>
+            <td>{{prod.quantity}}</td>
+            <td>{{prod.category}}</td>
+            <td><a [routerLink]="['/product/delete',prod.productName]">Delete</a></td>
+        </tr>
+        }
+    </tbody>
+</table>
+}
+}

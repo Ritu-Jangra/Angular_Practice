@@ -1,0 +1,21 @@
+{
+    "products":[
+        {
+            "productId":1,
+            "productName":"Mobile",
+            "brandName":"Apple",
+            "price":80000,
+            "quantity":12,
+            "category":"Electronics"
+        },
+        {
+            "productId":2,
+            "productName":"Laptop",
+            "brandName":"DELL",
+            "price":95000,
+            "quantity":20,
+            "category":"Electronics"
+        }
+    ] ,
+    "customers":[]
+}

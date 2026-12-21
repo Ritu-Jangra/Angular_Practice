@@ -21,6 +21,8 @@
 
   <li><button (click)="loadComponent('cricket-player')">Load Cricket Player Management</button></li>
 
+  <li><button (click)="loadComponent('product')">Load Product Details</button></li>
+
 </ul>
 
 @if (selectedComponent() === 'employee') {
@@ -49,4 +51,8 @@
 
 @if (selectedComponent() === 'cricket-player') {
   <cricket-player-management></cricket-player-management>
+}
+
+@if (selectedComponent() === 'product') {
+  <product-details></product-details>
 }
